@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07111f">
+  <title>AP Smart Electricity Calculator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#home" aria-label="AP Smart Electricity Calculator">
+        <span class="brand-mark"><i class="fa-solid fa-bolt"></i></span>
+        <span class="brand-copy"><strong>AP Smart</strong><small>Electricity Calculator</small></span>
+      </a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#home"><i class="fa-solid fa-house"></i><span data-i18n="home">Home</span></a>
+        <a class="nav-link" href="#calculator"><i class="fa-solid fa-calculator"></i><span data-i18n="calculator">Calculator</span></a>
+        <a class="nav-link" href="#analytics"><i class="fa-solid fa-chart-pie"></i><span data-i18n="analytics">Analytics</span></a>
+        <a class="nav-link" href="#settings"><i class="fa-solid fa-sliders"></i><span data-i18n="settings">Tariff settings</span></a>
+        <a class="nav-link" href="#about"><i class="fa-solid fa-circle-info"></i><span data-i18n="about">About</span></a>
+      </nav>
+      <div class="sidebar-status">
+        <span class="status-dot"></span>
+        <div><small data-i18n="systemStatus">System status</small><strong data-i18n="ready">Ready</strong></div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="home">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar-title">
+          <small data-i18n="welcome">Welcome to</small>
+          <strong data-i18n="dashboard">Smart Energy Dashboard</strong>
+        </div>
+        <div class="topbar-actions">
+          <button class="language-btn" id="languageToggle" title="Switch language"><i class="fa-solid fa-language"></i><span>EN / తెలు</span></button>
+          <button class="icon-btn" id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-moon"></i></button>
+          <div class="avatar"><i class="fa-solid fa-user"></i></div>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="hero-row">
+          <div>
+            <span class="eyebrow"><i class="fa-solid fa-sparkles"></i> <span data-i18n="estimator">Energy intelligence</span></span>
+            <h1 data-i18n="heroTitle">AP Smart Electricity <span>Calculator</span></h1>
+            <p data-i18n="heroSubtitle">Estimate your Andhra Pradesh electricity bill with configurable tariff values and smart insights.</p>
+          </div>
+          <div class="hero-badge">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div><strong data-i18n="browserOnly">100% browser-based</strong><small data-i18n="private">Your data stays local</small></div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid" id="calculator">
+          <article class="panel calculator-panel">
+            <div class="panel-heading">
+              <div><span class="heading-icon blue"><i class="fa-solid fa-bolt"></i></span><div><h2 data-i18n="consumerDetails">Consumer Details</h2><p data-i18n="enterDetails">Enter meter and connection information</p></div></div>
+              <button class="text-btn" id="resetTop"><i class="fa-solid fa-arrow-rotate-left"></i> <span data-i18n="reset">Reset</span></button>
+            </div>
+            <form id="billForm" novalidate>
+              <div class="form-grid">
+                <div class="field-group">
+                  <label for="consumerName"><i class="fa-solid fa-user"></i> <span data-i18n="consumerName">Consumer Name</span></label>
+                  <input id="consumerName" type="text" placeholder="Enter full name">
+                  <small class="error-text"></small>
+                </div>
+                <div class="field-group">
+                  <label for="serviceNumber"><i class="fa-solid fa-fingerprint"></i> <span data-i18n="serviceNumber">Service Connection Number</span> <em data-i18n="optional">(optional)</em></label>
+                  <input id="serviceNumber" type="text" inputmode="numeric" placeholder="e.g. 1234567890">
+                  <small class="error-text"></small>
+                </div>
+                <div class="field-group">
+                  <label for="category"><i class="fa-solid fa-building"></i> <span data-i18n="category">Electricity Category</span></label>
+                  <select id="category"><option value="Domestic">Domestic / Residential</option><option value="Commercial">Commercial / Business</option></select>
+                  <small class="error-text"></small>
+                </div>
+                <div class="field-group">
+                  <label for="billingMonth"><i class="fa-solid fa-calendar-days"></i> <span data-i18n="billingMonth">Billing Month</span></label>
+                  <input id="billingMonth" type="month">
+                  <small class="error-text"></small>
+                </div>
+                <div class="field-group">
+                  <label for="previousReading"><i class="fa-solid fa-gauge-high"></i> <span data-i18n="previousReading">Previous Meter Reading</span></label>
+                  <input id="previousReading" type="number" min="0" step="0.01" placeholder="0.00">
+                  <small class="error-text"></small>
+                </div>
+                <div class="field-group">
+                  <label for="presentReading"><i class="fa-solid fa-gauge"></i> <span data-i18n="presentReading">Present Meter Reading</span></label>
+                  <input id="presentReading" type="number" min="0" step="0.01" placeholder="0.00">
+                  <small class="error-text"></small>
+                </div>
+                <div class="field-group">
+                  <label for="sanctionedLoad"><i class="fa-solid fa-plug-circle-bolt"></i> <span data-i18n="sanctionedLoad">Sanctioned Load (kW)</span></label>
+                  <input id="sanctionedLoad" type="number" min="0" step="0.01" value="1">
+                  <small class="error-text"></small>
+                </div>
+                <div class="field-group">
+                  <label for="meterMultiplier"><i class="fa-solid fa-xmarks-lines"></i> <span data-i18n="meterMultiplier">Meter Multiplier</span></label>
+                  <input id="meterMultiplier" type="number" min="0.01" step="0.01" value="1">
+                  <small class="error-text"></small>
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" class="btn-secondary-custom" id="resetCalculator"><i class="fa-solid fa-rotate-left"></i> <span data-i18n="reset">Reset</span></button>
+                <button type="submit" class="btn-primary-custom" id="calculateBtn"><span data-i18n="calculate">Calculate Bill</span> <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </form>
+          </article>
+
+          <article class="panel assistant-panel">
+            <div class="panel-heading compact">
+              <div><span class="heading-icon purple"><i class="fa-solid fa-wand-magic-sparkles"></i></span><div><h2 data-i18n="smartAssistant">Smart Assistant</h2><p data-i18n="rulesBased">Rule-based estimates</p></div></div>
+              <span class="live-pill"><span></span> AI Style</span>
+            </div>
+            <div id="assistantContent" class="assistant-content empty-assistant">
+              <div class="assistant-orb"><i class="fa-solid fa-lightbulb"></i></div>
+              <h3 data-i18n="assistantEmptyTitle">Ready to analyze</h3>
+              <p data-i18n="assistantEmptyText">Calculate a bill to receive consumption insights and practical saving tips.</p>
+            </div>
+          </article>
+        </section>
+
+        <section id="resultsSection" class="results-section">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-illustration"><i class="fa-solid fa-bolt"></i><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span></div>
+            <h2 data-i18n="emptyTitle">Your bill summary will appear here</h2>
+            <p data-i18n="emptyText">Complete the meter details and calculate to view an estimated bill breakdown.</p>
+            <span class="estimate-label"><i class="fa-solid fa-circle-info"></i> <span data-i18n="estimateNotice">Estimated calculation—not an official DISCOM bill</span></span>
+          </div>
+
+          <div id="billResults" class="bill-results hidden">
+            <div class="section-heading">
+              <div><span class="eyebrow" data-i18n="billOverview">Bill overview</span><h2 data-i18n="estimatedBillSummary">Estimated Bill Summary</h2></div>
+              <span class="estimate-badge"><i class="fa-solid fa-circle-info"></i> <span data-i18n="estimateBadge">ESTIMATE</span></span>
+            </div>
+            <div class="metric-grid">
+              <article class="metric-card cyan"><div class="metric-icon"><i class="fa-solid fa-bolt"></i></div><div><small data-i18n="unitsConsumed">Units consumed</small><strong id="unitsValue">0</strong><span data-i18n="units">kWh</span></div></article>
+              <article class="metric-card blue"><div class="metric-icon"><i class="fa-solid fa-coins"></i></div><div><small data-i18n="energyCharges">Energy charges</small><strong id="energyValue">₹0</strong><span data-i18n="exclusive">Before adjustments</span></div></article>
+              <article class="metric-card violet"><div class="metric-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div><div><small data-i18n="fixedCharges">Fixed charges</small><strong id="fixedValue">₹0</strong><span data-i18n="monthly">Monthly</span></div></article>
+              <article class="metric-card amber"><div class="metric-icon"><i class="fa-solid fa-plus"></i></div><div><small data-i18n="additionalCharges">Additional charges</small><strong id="additionalValue">₹0</strong><span data-i18n="fppcaOthers">FPPCA & others</span></div></article>
+              <article class="metric-card coral"><div class="metric-icon"><i class="fa-solid fa-building-columns"></i></div><div><small data-i18n="electricityDuty">Electricity duty</small><strong id="dutyValue">₹0</strong><span data-i18n="configurable">Configurable</span></div></article>
+              <article class="metric-card green"><div class="metric-icon"><i class="fa-solid fa-chart-line"></i></div><div><small data-i18n="averageCost">Per-unit average</small><strong id="averageValue">₹0</strong><span data-i18n="perUnit">Per kWh</span></div></article>
+            </div>
+
+            <div class="result-detail-grid">
+              <article class="panel breakdown-panel">
+                <div class="panel-heading compact"><div><span class="heading-icon blue"><i class="fa-solid fa-list-check"></i></span><div><h2 data-i18n="slabBreakdown">Slab-wise Breakdown</h2><p id="billingPeriod">Billing period</p></div></div></div>
+                <div class="table-wrap">
+                  <table class="bill-table"><thead><tr><th data-i18n="slab">Slab</th><th data-i18n="units">Units</th><th data-i18n="rate">Rate</th><th data-i18n="amount">Amount</th></tr></thead><tbody id="slabTableBody"></tbody></table>
+                </div>
+              </article>
+              <article class="payable-card">
+                <div class="payable-pattern"></div>
+                <div class="payable-top"><span data-i18n="totalPayable">Total payable amount</span><i class="fa-solid fa-wallet"></i></div>
+                <strong id="totalValue">₹0</strong>
+                <div class="payable-meta"><span><small data-i18n="billingMonth">Billing month</small><b id="monthValue">—</b></span><span><small data-i18n="category">Category</small><b id="categoryValue">—</b></span></div>
+                <div class="bill-actions">
+                  <button id="downloadPdf" title="PDF"><i class="fa-solid fa-file-pdf"></i><span>PDF</span></button>
+                  <button id="printBill" title="Print"><i class="fa-solid fa-print"></i><span data-i18n="print">Print</span></button>
+                  <button id="downloadCsv" title="CSV"><i class="fa-solid fa-file-csv"></i><span>CSV</span></button>
+                  <button id="copySummary" title="Copy"><i class="fa-solid fa-copy"></i><span data-i18n="copy">Copy</span></button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="analytics" class="analytics-section">
+          <div class="section-heading">
+            <div><span class="eyebrow" data-i18n="smartAnalytics">Smart analytics</span><h2 data-i18n="usageOverview">Usage Overview</h2></div>
+            <button class="save-record-btn" id="saveRecord"><i class="fa-solid fa-bookmark"></i> <span data-i18n="saveRecord">Save billing record</span></button>
+          </div>
+          <div class="analytics-grid">
+            <article class="panel chart-panel wide"><div class="chart-heading"><div><h3 data-i18n="consumptionTrend">Monthly Consumption</h3><p data-i18n="sampleData">Sample data for demonstration</p></div><span class="trend-pill"><i class="fa-solid fa-arrow-trend-down"></i> 8.4%</span></div><canvas id="consumptionChart"></canvas></article>
+            <article class="panel chart-panel"><div class="chart-heading"><div><h3 data-i18n="slabDistribution">Slab Distribution</h3><p data-i18n="estimatedUnits">Estimated units</p></div></div><canvas id="slabChart"></canvas></article>
+            <article class="panel chart-panel"><div class="chart-heading"><div><h3 data-i18n="billComparison">Bill Comparison</h3><p data-i18n="sampleData">Sample data for demonstration</p></div></div><canvas id="billChart"></canvas></article>
+          </div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon blue"><i class="fa-solid fa-calendar-check"></i></span><div><small data-i18n="averageMonthly">Average monthly usage</small><strong id="avgUsage">186 kWh</strong></div></article>
+            <article class="stat-card"><span class="stat-icon cyan"><i class="fa-solid fa-temperature-low"></i></span><div><small data-i18n="estimatedDaily">Estimated daily usage</small><strong id="dailyUsage">6.2 kWh</strong></div></article>
+            <article class="stat-card"><span class="stat-icon green"><i class="fa-solid fa-piggy-bank"></i></span><div><small data-i18n="savingPotential">Saving potential</small><strong id="savingPotential">Up to 12%</strong></div></article>
+          </div>
+        </section>
+
+        <section id="settings" class="settings-section">
+          <div class="section-heading"><div><span class="eyebrow" data-i18n="configuration">Configuration</span><h2 data-i18n="tariffSettings">Editable Tariff Settings</h2></div><button class="save-record-btn" id="resetTariffs"><i class="fa-solid fa-arrow-rotate-left"></i> <span data-i18n="resetDefaults">Reset defaults</span></button></div>
+          <article class="panel tariff-panel">
+            <div class="tariff-note"><i class="fa-solid fa-circle-exclamation"></i><p><strong data-i18n="tariffNoticeTitle">Verify tariff values before use.</strong> <span data-i18n="tariffNotice">This frontend uses user-configurable demo values and does not claim to reproduce an official APERC tariff or DISCOM bill.</span></p></div>
+            <div class="settings-grid">
+              <div class="settings-block"><h3 data-i18n="domesticSlabs">Domestic slabs</h3><div id="domesticSlabs"></div></div>
+              <div class="settings-block"><h3 data-i18n="commercialSlabs">Commercial slabs</h3><div id="commercialSlabs"></div></div>
+              <div class="settings-block adjustments"><h3 data-i18n="otherAdjustments">Other adjustments</h3>
+                <label><span data-i18n="fixedCharge">Domestic fixed (₹/kW)</span><input id="fixedCharge" type="number" min="0" step="0.01"></label>
+                <label><span>Commercial fixed (₹/kW)</span><input id="commercialFixedCharge" type="number" min="0" step="0.01"></label>
+                <label><span>Domestic meter rent (₹)</span><input id="meterRent" type="number" min="0" step="0.01"></label>
+                <label><span data-i18n="dutyRate">Electricity duty (%)</span><input id="dutyRate" type="number" min="0" step="0.01"></label>
+                <label><span data-i18n="fppca">FPPCA (₹/kWh)</span><input id="fppcaRate" type="number" min="0" step="0.01"></label>
+                <label><span data-i18n="otherCharge">Other charge (₹)</span><input id="otherCharge" type="number" min="0" step="0.01"></label>
+                <button class="btn-primary-custom full" id="saveSettings"><i class="fa-solid fa-floppy-disk"></i> <span data-i18n="saveTariff">Save tariff settings</span></button>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <footer id="about" class="footer">
+          <div><span class="brand-mark small"><i class="fa-solid fa-bolt"></i></span><strong>AP Smart Electricity Calculator</strong></div>
+          <p data-i18n="footerNote">Educational frontend estimate. Not an official DISCOM or government bill.</p>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="loader-overlay" id="loaderOverlay"><div class="loader-wrap"><span class="loader-bolt"><i class="fa-solid fa-bolt"></i></span><strong data-i18n="calculating">Calculating your bill</strong><div class="loader-bar"><span></span></div></div></div>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
