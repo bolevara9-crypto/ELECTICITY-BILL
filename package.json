@@ -1,0 +1,8 @@
+{
+  "name": "current-ap-electricity-bill-calculator",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  }
+}
